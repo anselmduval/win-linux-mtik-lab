@@ -1,0 +1,26 @@
+=== System Specifications: Domain Controller ===
+
+OS Name:                    Microsoft Windows Server 2019 Standard
+OS Version:                 10.0.17763 Build 17763
+System Manufacturer:        VMware, Inc.
+System Model:               VMware20,1
+Processor:                  2 vCPUs
+Installed RAM:              4 GB
+
+=== Network Configuration ===
+Domain:                     lab.local
+Hostname:                   DC01
+Network Adapter:            Ethernet0
+IP Address:                 192.168.10.x
+DHCP Enabled:               No
+Proxy Server Configured:    192.168.10.x:3128
+
+=== System Environment ===
+System Timezone:            (UTC+03:00) Moscow
+Time Since Boot:            29.06.2026
+Page File Location:         C:\pagefile.sys
+
+=== Installed Updates ===
+[01]: KB4515855
+[02]: KB4523204
+[03]: KB4530715

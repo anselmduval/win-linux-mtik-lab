@@ -1,0 +1,23 @@
+# Определяем локальную сеть
+acl localnet src 192.168.10.0/24
+acl localhost src 127.0.0.1/32
+
+# Стандартные порты
+acl SSL_ports port 443
+acl Safe_ports port 80
+acl Safe_ports port 443
+
+# Блокируем доступ к портам, которые не являются безопасными
+http_access deny !Safe_ports
+http_access deny CONNECT !SSL_ports
+
+# Разрешаем доступ ТОЛЬКО нашим пользователям и локально
+http_access allow localhost
+http_access allow localnet
+
+# Запрещаем всё остальное (вместо allow all)
+http_access deny all
+
+http_port 3128
+
+access_log daemon:/var/log/squid/access.log squid

@@ -1,0 +1,20 @@
+services:
+  web-server:
+    image: nginx:latest
+    container_name: lab_nginx_container
+    ports:
+      - "80:80"
+    restart: always
+
+  squid-proxy:
+    image: ubuntu/squid:latest
+    container_name: lab_squid_container
+    network_mode: host
+    volumes:
+      # Мы берем ваш шаблон .example, но внутри контейнера он должен называться squid.conf
+      - ./squid.conf.example:/etc/squid/squid.conf
+      - squid-logs:/var/log/squid
+    restart: always
+
+volumes:
+  squid-logs:
